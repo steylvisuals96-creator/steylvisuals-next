@@ -9,19 +9,7 @@ const OPEN_UNTIL = Date.parse("2026-12-04T23:59:00+01:00");
  * Left open: the code page and its API, and /admin, which has its own login
  * and is where new codes are made.
  */
-/**
- * Temporarily open: everyone gets in without a code. Set back to false to
- * put the site behind the access code again. Pages stay noindex meanwhile.
- */
-const SITE_OPEN = true;
-
 export async function proxy(request: NextRequest) {
-  if (SITE_OPEN) {
-    const res = NextResponse.next();
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return res;
-  }
-
   const { pathname, searchParams } = request.nextUrl;
 
   // Temporarily open to everyone. The gate closes again by itself after this date.
